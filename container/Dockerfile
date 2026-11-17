@@ -1,7 +1,7 @@
 ### First stage
 ### https://docs.docker.com/develop/develop-images/multistage-build/
 ### used as base for serve image
-FROM node:20@sha256:8789e1e0752d81088a085689c04fdb7a5b16e8102e353118a4b049bbf05db8ac AS build
+FROM node:22@sha256:18a6d90fd60542269850c80ca03b29b1d9b14d6b221ac7ee8e35b0d33ef904bd AS build
 WORKDIR /build
 # Expose in path all node tools (ng, ngcc, bower, etc)
 ENV PATH=$PATH:/build/node_modules/.bin
@@ -21,7 +21,7 @@ RUN npm run build
 
 ### Second stage
 ### Build "serve" image with nginx + dist from second stage
-FROM nginxinc/nginx-unprivileged:1.27-alpine@sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0 AS serve
+FROM nginxinc/nginx-unprivileged:1.30-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03 AS serve
 
 # Can be dynamicaly changed if your backend is located somewhere else (also takes unix sockets)
 ENV REMOULADE_BACKEND_LOCATION=http://127.0.0.1:5000
