@@ -38,6 +38,9 @@ ENV HC="curl --noproxy '*' http://127.0.0.1:1238"
 
 #start interval is the time between health checks during the start period. This option requires Docker Engine version 25.0 or later.
 USER root
+# The base image is pinned by digest; its Alpine packages get the fixes released since (distro updates are trusted),
+# so this layer depends on the day of the build.
+RUN apk upgrade --no-cache
 RUN mkdir /healthcheck
 RUN chown 1000:1000 /healthcheck
 USER 1000
